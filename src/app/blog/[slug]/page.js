@@ -4,7 +4,8 @@ import { getonePostData } from "../../../lib/posts";
 import markdownToHtml from "../../../lib/markdownToHtml";
 
 const Page = async ({ params }) => {
-  const { slug } = params;
+  // Next 15: route params are a promise.
+  const { slug } = await params;
   const postData = getonePostData(slug);
   const { title, date, image, content } = postData;
 
